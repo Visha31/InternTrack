@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InternTrack</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#home">InternTrack</a><span>Student platform</span></header>
+<nav aria-label="Main navigation">
+<a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#internships">My Internship</a>
+<a href="#attendance">Attendance</a><a href="#tasks">Task Tracker</a><a href="#interviews">Interview Tracker</a>
+</nav>
+<main>
+<section id="home" class="page">
+<div class="hero"><span class="eyebrow">STUDENT WORKSPACE</span><h1>Track your internship journey</h1>
+<p>Organize your internship details, daily work and interviews in one place.</p>
+<a class="button" href="#dashboard">Open dashboard</a></div>
+<div class="grid"><article><h2>Internships</h2><p>Record your company and internship dates.</p></article>
+<article><h2>Tasks & attendance</h2><p>Track daily work and progress.</p></article>
+<article><h2>Interviews</h2><p>Keep interview dates, results and notes together.</p></article></div>
+</section>
+<section id="dashboard" class="page" hidden><h1>Student Dashboard</h1><p>Your internship progress overview.</p><div id="stats" class="grid"></div></section>
+<section id="internships" class="page" hidden><h1>My Internship</h1>
+<form id="internship-form" class="card">
+<label>Company name<input name="company" required></label>
+<label>Domain<input name="domain" required></label>
+<label>Start date<input name="start" type="date" required></label>
+<label>End date<input name="end" type="date" required></label>
+<label>Status<select name="status"><option>Not Started</option><option>In Progress</option><option>Completed</option></select></label>
+<button>Save internship</button></form><h2>Saved internships</h2><div id="internship-list" class="list"></div></section>
+<section id="attendance" class="page" hidden><h1>Attendance Tracker</h1>
+<form id="attendance-form" class="card">
+<label>Internship<select name="internship" class="internship-select" required></select></label>
+<label>Date<input name="day" type="date" required></label>
+<label>Status<select name="status"><option>Present</option><option>Absent</option><option>On Leave</option></select></label>
+<label>Daily notes<textarea name="notes"></textarea></label><button>Save attendance</button>
+</form><h2>Saved attendance</h2><div id="attendance-list" class="list"></div></section>
+<section id="tasks" class="page" hidden><h1>Task Tracker</h1>
+<form id="task-form" class="card">
+<label>Internship<select name="internship" class="internship-select" required></select></label>
+<label>Task name<input name="name" required></label><label>Description<textarea name="description"></textarea></label>
+<label>Assigned date<input name="assigned" type="date" required></label>
+<label>Due date<input name="due" type="date" required></label>
+<label>Status<select name="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+<label>Skills learned<input name="skills"></label><button>Save task</button>
+</form><h2>Saved tasks</h2><div id="task-list" class="list"></div></section>
+<section id="interviews" class="page" hidden><h1>Interview Tracker</h1>
+<form id="interview-form" class="card">
+<label>Company<input name="company" required></label><label>Role<input name="role" required></label>
+<label>Interview date<input name="date" type="date" required></label>
+<label>Type<select name="type"><option>Technical</option><option>HR</option><option>Group Discussion</option><option>Other</option></select></label>
+<label>Result<select name="result"><option>Pending</option><option>Selected</option><option>Rejected</option></select></label>
+<label>Questions / feedback<textarea name="notes"></textarea></label><button>Save interview</button>
+</form><h2>Saved interviews</h2><div id="interview-list" class="list"></div></section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+<footer>InternTrack · Entries are saved in this browser on this device.</footer>
+</body>
+</html>
