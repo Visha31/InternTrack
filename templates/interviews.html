@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>InternTrack | Interview Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>InternTrack</h2>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <main>
+        <section class="login-card">
+
+            <h1>Interview Tracker</h1>
+            <p>Track interviews across companies.</p>
+
+            <form method="post" action="/interviews">
+
+                <label for="company">Company Name</label>
+                <input type="text" id="company" name="company"
+                       placeholder="Enter company name" required>
+
+                <label for="role">Job Role</label>
+                <input type="text" id="role" name="role"
+                       placeholder="Python Intern" required>
+
+                <label for="date">Interview Date</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="type">Interview Type</label>
+                <select id="type" name="type">
+                    <option>Technical</option>
+                    <option>HR</option>
+                    <option>Group Discussion</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="result">Result</label>
+                <select id="result" name="result">
+                    <option>Pending</option>
+                    <option>Selected</option>
+                    <option>Rejected</option>
+                </select>
+
+                <label for="notes">Questions / Feedback</label>
+                <textarea id="notes" name="notes" rows="4"
+                          placeholder="Enter interview notes"></textarea>
+
+                <button type="submit">Save Interview</button>
+
+            </form>
+
+            <h2>Saved Interviews</h2>
+
+            {% for record in records %}
+                <article>
+                    <h3>{{ record.company }}</h3>
+                    <p>Role: {{ record.role }}</p>
+                    <p>Date: {{ record.date }}</p>
+                    <p>Type: {{ record.type }}</p>
+                    <p>Result: {{ record.result }}</p>
+                    <p>{{ record.notes }}</p>
+                </article>
+            {% else %}
+                <p>No interviews saved yet.</p>
+            {% endfor %}
+
+            <p><a href="/dashboard">Back to Dashboard</a></p>
+
+        </section>
+    </main>
+
+</body>
+</html>

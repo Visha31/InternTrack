@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>InternTrack | Task Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>InternTrack</h2>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <main>
+        <section class="login-card">
+
+            <h1>Task Tracker</h1>
+            <p>Track your internship tasks.</p>
+
+            <form method="post" action="/tasks">
+
+                <label for="internship">Internship Company</label>
+                <select id="internship" name="internship_id" required>
+                    <option value="">Choose internship</option>
+                    {% for item in internships %}
+                        <option value="{{ item.id }}">
+                            {{ item.company }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="name">Task Name</label>
+                <input id="name" name="name" type="text"
+                       placeholder="Example: Build Home Page" required>
+
+                <label for="description">Task Description</label>
+                <textarea id="description" name="description"
+                          rows="3"></textarea>
+
+                <label for="assigned">Assigned Date</label>
+                <input id="assigned" name="assigned" type="date" required>
+
+                <label for="due">Due Date</label>
+                <input id="due" name="due" type="date" required>
+
+                <label for="status">Task Status</label>
+                <select id="status" name="status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+
+                <label for="skills">Skills Learned</label>
+                <input id="skills" name="skills" type="text"
+                       placeholder="HTML, CSS">
+
+                <button type="submit">Save Task</button>
+
+            </form>
+
+            <h2>Saved Tasks</h2>
+
+            {% for record in records %}
+                <article>
+                    <h3>{{ record.name }}</h3>
+                    <p>{{ record.company }}</p>
+                    <p>{{ record.description }}</p>
+                    <p>{{ record.assigned }} to {{ record.due }}</p>
+                    <p>Status: {{ record.status }}</p>
+                    <p>Skills: {{ record.skills }}</p>
+                </article>
+            {% else %}
+                <p>No tasks saved yet.</p>
+            {% endfor %}
+
+            <p><a href="/dashboard">Back to Dashboard</a></p>
+
+        </section>
+    </main>
+
+</body>
+</html>

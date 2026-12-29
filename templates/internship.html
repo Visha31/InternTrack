@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>InternTrack | My Internship</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav>
+        <h2>InternTrack</h2>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <main>
+        <section class="login-card">
+            <h1>My Internship</h1>
+            <p>Enter your internship details.</p>
+
+            <form method="post" action="/internship">
+                <label for="company">Company Name</label>
+                <input type="text" id="company" name="company"
+                       placeholder="Enter company name" required>
+
+                <label for="domain">Internship Domain</label>
+                <input type="text" id="domain" name="domain"
+                       placeholder="Software Development" required>
+
+                <label for="start">Start Date</label>
+                <input type="date" id="start" name="start" required>
+
+                <label for="end">End Date</label>
+                <input type="date" id="end" name="end" required>
+
+                <label for="status">Internship Status</label>
+                <select id="status" name="status">
+                    <option>Not Started</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+
+                <button type="submit">Save Internship</button>
+            </form>
+
+            <h2>Saved Internships</h2>
+
+            {% for record in records %}
+                <article>
+                    <h3>{{ record.company }}</h3>
+                    <p>{{ record.domain }}</p>
+                    <p>{{ record.start_date }} to {{ record.end_date }}</p>
+                    <p>{{ record.status }}</p>
+                </article>
+            {% else %}
+                <p>No internships saved yet.</p>
+            {% endfor %}
+
+            <p><a href="/dashboard">Back to Dashboard</a></p>
+        </section>
+    </main>
+</body>
+</html>

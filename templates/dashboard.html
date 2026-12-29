@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>InternTrack | Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>InternTrack</h2>
+        <div>
+            <a href="/internship">My Internship</a> |
+            <a href="/attendance">Attendance</a> |
+            <a href="/tasks">Task Tracker</a> |
+            <a href="/interviews">Interview Tracker</a> |
+            <a href="/">Home</a>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <h1>Student Dashboard</h1>
+        <p>Welcome to your internship progress overview.</p>
+
+        <div class="dashboard-grid">
+            <article>
+                <h3>My Internships</h3>
+                <h2>{{ internships }}</h2>
+                <p>Total internships</p>
+            </article>
+
+            <article>
+                <h3>Attendance</h3>
+                <h2>{{ percentage }}%</h2>
+                <p>Present / recorded days</p>
+            </article>
+
+            <article>
+                <h3>Tasks Completed</h3>
+                <h2>{{ completed }}</h2>
+                <p>Completed internship tasks</p>
+            </article>
+
+            <article>
+                <h3>Interviews</h3>
+                <h2>{{ interviews }}</h2>
+                <p>Total interviews</p>
+            </article>
+
+            <article>
+                <h3>Selections</h3>
+                <h2>{{ selected }}</h2>
+                <p>Selected interviews</p>
+            </article>
+        </div>
+    </main>
+
+</body>
+</html>
